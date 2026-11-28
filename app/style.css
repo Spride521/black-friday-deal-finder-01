@@ -23,6 +23,11 @@
 
 * { box-sizing: border-box; }
 
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
 body {
   margin: 0;
   font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -66,17 +71,17 @@ body {
 .stats {
   display: flex;
   justify-content: center;
-  gap: 12px;
   flex-wrap: wrap;
   margin: 0 0 16px;
 }
 
 .stats div {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  padding: 10px 18px;
-  min-width: 120px;
+  padding: 2px 24px;
+  min-width: 0;
+}
+
+.stats div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .stats dt {
@@ -117,7 +122,7 @@ h2 {
 
 .pick-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.35fr 1fr 1fr;
   gap: 12px;
 }
 
@@ -137,6 +142,20 @@ h2 {
 
 .pick:hover { background: var(--amber-soft); }
 
+/* The #1 pick is the board's best deal: navy, wider, unmistakable. */
+.pick-featured {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.pick-featured:hover { background: var(--navy-2); }
+
+.pick-featured .pick-rank { color: var(--amber); }
+.pick-featured .pick-price s { color: #98a2b3; }
+.pick-featured .pick-price b { color: var(--amber); }
+.pick-featured .pick-store { color: #d0d5dd; }
+
 .pick-rank {
   font-size: 12px;
   font-weight: 800;
@@ -151,7 +170,7 @@ h2 {
 
 .pick-price { font-size: 15px; }
 .pick-price s { color: var(--muted); }
-.pick-price b { color: var(--green); }
+.pick-price b { color: #b42318; }
 
 .pick-store {
   font-size: 13px;
@@ -326,7 +345,7 @@ h2 {
 }
 
 .sale {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -337,13 +356,27 @@ h2 {
   font-size: 15px;
 }
 
+/* The discount is the price tag: sale red, punched hole, flat on the left. */
 .off {
-  background: var(--green-soft);
-  color: var(--green);
+  position: relative;
+  background: #b42318;
+  color: #fff;
   font-weight: 800;
   font-size: 13px;
-  border-radius: 999px;
-  padding: 2px 9px;
+  border-radius: 3px 10px 10px 3px;
+  padding: 3px 10px 3px 16px;
+}
+
+.off::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: #fff;
 }
 
 .card-foot {
@@ -449,7 +482,8 @@ footer h2 { margin-top: 8px; }
 
 @media (max-width: 560px) {
   .hero { padding: 32px 16px 28px; }
-  .stats div { min-width: 0; flex: 1 1 40%; }
+  .stats div { flex: 1 1 40%; padding: 4px 12px; }
+  .stats div + div { border-left: none; }
   .board { grid-template-columns: 1fr; }
   .select-row label { flex: 1 1 100%; }
   .select-row select { width: 100%; }

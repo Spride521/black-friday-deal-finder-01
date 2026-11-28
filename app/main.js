@@ -90,7 +90,7 @@ function filteredDeals() {
     if (state.store !== "All" && d.store !== state.store) return false;
     if (discountOf(d) < state.minDiscount) return false;
     if (state.verdict !== "All" && d.verdict !== state.verdict) return false;
-    if (q && !(d.name + " " + d.store + " " + d.category).toLowerCase().includes(q)) return false;
+    if (q && !(d.name + " " + d.store + " " + d.category + " " + d.note).toLowerCase().includes(q)) return false;
     return true;
   });
 }
@@ -125,7 +125,7 @@ function renderTopPicks() {
   document.getElementById("top-picks").innerHTML = picks
     .map(
       (d, i) => `
-    <button class="pick" type="button" data-id="${d.id}">
+    <button class="pick${i === 0 ? " pick-featured" : ""}" type="button" data-id="${d.id}">
       <span class="pick-rank">#${i + 1}</span>
       <span class="pick-name">${d.name}</span>
       <span class="pick-price">${money(d.sale)} <s>${money(d.usual)}</s> <b>-${discountOf(d)}%</b></span>
@@ -215,6 +215,13 @@ board.addEventListener("click", (e) => {
   const id = main.closest(".card").dataset.id;
   state.openId = state.openId === id ? null : id;
   render();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && state.openId) {
+    state.openId = null;
+    render();
+  }
 });
 
 document.getElementById("top-picks").addEventListener("click", (e) => {
