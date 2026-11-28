@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Deal Finder 2026 — Real deals, checked</title>
+<meta name="description" content="Black Friday and Cyber Monday deals found and checked on Nov 28, 2026: real sale prices, usual prices, discounts and an honest verdict on every deal.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Black Friday &middot; Cyber Monday &middot; 2026</p>
+  <h1>Black Friday Deal Finder</h1>
+  <p class="sub">Real deals, checked by hand. Every price below was read from a store or a deals
+  source that names the store on Nov 28, 2026 — with the usual price beside it, so you can
+  see whether it is really a deal.</p>
+  <dl class="stats">
+    <div><dt>Deals checked</dt><dd id="stat-deals">–</dd></div>
+    <div><dt>Total savings</dt><dd id="stat-saved">–</dd></div>
+    <div><dt>Average discount</dt><dd id="stat-avg">–</dd></div>
+    <div><dt>All-time lows</dt><dd id="stat-lows">–</dd></div>
+  </dl>
+  <p class="checked" id="checked-line"></p>
+</header>
+
+<main>
+  <section class="picks" aria-label="Best deals on the board">
+    <h2>Best of the board</h2>
+    <div id="top-picks" class="pick-row"></div>
+  </section>
+
+  <section class="controls" aria-label="Find a deal">
+    <label class="search-wrap">Search
+      <input id="search" type="search" placeholder="Try “AirPods”, “OLED”, “PS5”…">
+    </label>
+    <div class="chip-row" id="category-chips" role="group" aria-label="Category"></div>
+    <div class="select-row">
+      <label>Store
+        <select id="store-filter"></select>
+      </label>
+      <label>Discount
+        <select id="discount-filter"></select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="saved">Most money saved</option>
+          <option value="verdict">Best verdict first</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+        </select>
+      </label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </section>
+
+  <p id="count-line" class="count" aria-live="polite"></p>
+  <div id="board" class="board"></div>
+  <p id="empty" class="empty" hidden>No deals match. Try a different search or clear a filter.</p>
+
+  <section class="verdict-key" aria-label="What the verdict means">
+    <h2>Is it really a deal?</h2>
+    <ul>
+      <li><span class="pill pill-new-low">New low</span> Lowest price trackers have ever seen on this item.</li>
+      <li><span class="pill pill-strong">Strong deal</span> 40% or more off a real list price.</li>
+      <li><span class="pill pill-good">Good deal</span> A solid cut, often on an item that is rarely discounted.</li>
+      <li><span class="pill pill-modest">Modest deal</span> A small cut — still the best available on this item.</li>
+    </ul>
+    <p>A discount is only as honest as the price it is measured against. The “usual” price on
+    every card is the list price the store or roundup showed next to the sale price, and the
+    note on each deal says what the verdict rests on.</p>
+  </section>
+</main>
+
+<footer>
+  <h2>How the prices were checked</h2>
+  <p id="method-note"></p>
+  <p>Store links go to the store's own search for the product named on the card. Prices move
+  fast on Black Friday weekend — a deal can sell out or change before you reach the store.
+  This page loads nothing from the network: every deal, price and word on it is in its own files.</p>
+  <p class="fine">Deal Finder 2026 · An independent roundup. Not affiliated with Amazon, Best Buy,
+  Walmart, Target or any brand named here. Product names belong to their owners.</p>
+</footer>
+</body>
+</html>

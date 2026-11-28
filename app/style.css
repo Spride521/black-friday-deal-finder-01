@@ -1,0 +1,456 @@
+/* Deal Finder 2026: a midnight-sale look. Deep navy, amber accents, no framework. */
+
+:root {
+  --ink: #101828;
+  --ink-soft: #344054;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --paper: #f6f7f9;
+  --card: #ffffff;
+  --navy: #0b1226;
+  --navy-2: #16213d;
+  --amber: #f5a623;
+  --amber-soft: #fdf0d5;
+  --green: #067647;
+  --green-soft: #dcfae6;
+  --blue: #1849a9;
+  --blue-soft: #eff4ff;
+  --orange: #b54708;
+  --orange-soft: #fffaeb;
+  --grey-soft: #f2f4f7;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, #1d2f57 100%);
+  color: #fff;
+  padding: 44px 20px 36px;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(30px, 6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  max-width: 640px;
+  margin: 0 auto 26px;
+  color: #d0d5dd;
+  font-size: 16px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.stats div {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-width: 120px;
+}
+
+.stats dt {
+  font-size: 12px;
+  color: #98a2b3;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.checked {
+  margin: 0;
+  font-size: 13px;
+  color: #98a2b3;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 28px 0 12px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Top picks ---------- */
+
+.pick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.pick:hover { background: var(--amber-soft); }
+
+.pick-rank {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.pick-name {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pick-price { font-size: 15px; }
+.pick-price s { color: var(--muted); }
+.pick-price b { color: var(--green); }
+
+.pick-store {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 24px;
+}
+
+.search-wrap {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.search-wrap input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.search-wrap input:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip:hover { border-color: var(--amber); }
+
+.chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.select-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 14px;
+}
+
+.select-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.select-row select {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+#reset {
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+#reset:hover { border-color: var(--amber); }
+
+.count {
+  margin: 18px 2px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Deal board ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.open { border-color: var(--amber); }
+
+.card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.store { color: var(--blue); }
+.cat { color: var(--muted); }
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sale {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.usual {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 15px;
+}
+
+.off {
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.pill-new-low { background: var(--green-soft); color: var(--green); }
+.pill-strong { background: var(--blue-soft); color: var(--blue); }
+.pill-good { background: var(--amber-soft); color: var(--orange); }
+.pill-modest { background: var(--grey-soft); color: var(--ink-soft); }
+
+.detail {
+  border-top: 1px dashed var(--line);
+  padding: 14px 16px 16px;
+}
+
+.detail p { margin: 0 0 8px; }
+
+.why { font-size: 15px; }
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.buy {
+  display: inline-block;
+  margin-top: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+.buy:hover { background: var(--navy-2); }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 0;
+}
+
+/* ---------- Verdict key & footer ---------- */
+
+.verdict-key ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.verdict-key li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.verdict-key p { color: var(--ink-soft); }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  color: var(--ink-soft);
+}
+
+footer h2 { margin-top: 8px; }
+
+.fine {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 820px) {
+  .board { grid-template-columns: repeat(2, 1fr); }
+  .pick-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding: 32px 16px 28px; }
+  .stats div { min-width: 0; flex: 1 1 40%; }
+  .board { grid-template-columns: 1fr; }
+  .select-row label { flex: 1 1 100%; }
+  .select-row select { width: 100%; }
+}
