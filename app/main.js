@@ -19,6 +19,7 @@ const state = {
   category: "All",
   store: "All",
   minDiscount: 0,
+  verdict: "All",
   sort: "discount",
   openId: null,
 };
@@ -88,6 +89,7 @@ function filteredDeals() {
     if (state.category !== "All" && d.category !== state.category) return false;
     if (state.store !== "All" && d.store !== state.store) return false;
     if (discountOf(d) < state.minDiscount) return false;
+    if (state.verdict !== "All" && d.verdict !== state.verdict) return false;
     if (q && !(d.name + " " + d.store + " " + d.category).toLowerCase().includes(q)) return false;
     return true;
   });
@@ -158,6 +160,15 @@ function buildDiscountOptions() {
     .join("");
 }
 
+function buildVerdictOptions() {
+  const sel = document.getElementById("verdict-filter");
+  sel.innerHTML =
+    `<option value="All">All verdicts</option>` +
+    Object.entries(VERDICTS)
+      .map(([key, v]) => `<option value="${key}">${v.label}</option>`)
+      .join("");
+}
+
 function focusDeal(id) {
   state.openId = id;
   render();
@@ -188,6 +199,11 @@ document.getElementById("discount-filter").addEventListener("change", (e) => {
   render();
 });
 
+document.getElementById("verdict-filter").addEventListener("change", (e) => {
+  state.verdict = e.target.value;
+  render();
+});
+
 document.getElementById("sort").addEventListener("change", (e) => {
   state.sort = e.target.value;
   render();
@@ -212,11 +228,13 @@ document.getElementById("reset").addEventListener("click", () => {
   state.category = "All";
   state.store = "All";
   state.minDiscount = 0;
+  state.verdict = "All";
   state.sort = "discount";
   state.openId = null;
   document.getElementById("search").value = "";
   document.getElementById("store-filter").value = "All";
   document.getElementById("discount-filter").value = "0";
+  document.getElementById("verdict-filter").value = "All";
   document.getElementById("sort").value = "discount";
   buildChips();
   render();
@@ -225,6 +243,7 @@ document.getElementById("reset").addEventListener("click", () => {
 buildChips();
 buildStoreOptions();
 buildDiscountOptions();
+buildVerdictOptions();
 renderStats();
 renderTopPicks();
 render();
